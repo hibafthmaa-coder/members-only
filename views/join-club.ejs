@@ -1,0 +1,21 @@
+<%- include("partials/header") %>
+
+<h2>Join Our Club</h2>
+
+<p>Enter the secret club passcode.</p>
+
+<% if (error) { %>
+  <p class="error"><%= error %></p>
+<% } %>
+
+<form action="/join-club" method="POST">
+
+  <label>Secret Passcode</label>
+  <input type="password" name="passcode" required>
+
+  <button type="submit">Join Club</button>
+
+</form>
+
+<%- include("partials/footer") %>
+

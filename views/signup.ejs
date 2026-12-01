@@ -1,0 +1,33 @@
+<%- include("partials/header") %>
+
+<h2>Create Account</h2>
+
+<% if (errors.length > 0) { %>
+  <% errors.forEach(error => { %>
+    <p class="error"><%= error.msg %></p>
+  <% }) %>
+<% } %>
+
+<form action="/signup" method="POST">
+
+  <label>First Name</label>
+  <input type="text" name="first_name" required>
+
+  <label>Last Name</label>
+  <input type="text" name="last_name" required>
+
+  <label>Email</label>
+  <input type="email" name="username" required>
+
+  <label>Password</label>
+  <input type="password" name="password" required>
+
+  <label>Confirm Password</label>
+  <input type="password" name="confirmPassword" required>
+
+  <button type="submit">Sign Up</button>
+
+</form>
+
+<%- include("partials/footer") %>
+

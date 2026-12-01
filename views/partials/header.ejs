@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members Only Clubhouse</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background: #f5f5f5;
+    }
+    nav {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    a, button {
+      cursor: pointer;
+    }
+    .message {
+      background: white;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+    input, textarea {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      margin: 10px 0 15px;
+    }
+    button {
+      padding: 10px 15px;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Members Only Clubhouse</h1>
+
+<nav>
+  <a href="/">Home</a>
+
+  <% if (currentUser) { %>
+    <a href="/new-message">Create Message</a>
+    <a href="/join-club">Join Club</a>
+
+    <form action="/logout" method="POST">
+      <button type="submit">Logout</button>
+    </form>
+  <% } else { %>
+    <a href="/signup">Sign Up</a>
+    <a href="/login">Login</a>
+  <% } %>
+</nav>
+
